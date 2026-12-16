@@ -3,7 +3,8 @@ import reducers from './Reducers'
 import { getData } from '../utils/fetchData'
 
 
-export const DataContext = createContext()
+const defaultState = { notify: {}, auth: {}, cart: [], modal: [], orders: [], users: [], categories: [] }
+export const DataContext = createContext({ state: defaultState, dispatch: () => {} })
 
 
 export const DataProvider = ({children}) => {

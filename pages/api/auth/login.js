@@ -7,6 +7,7 @@ import { createAccessToken, createRefreshToken } from '../../../utils/generateTo
 connectDB()
 
 export default async (req, res) => {
+    await connectDB()
     switch(req.method){
         case "POST":
             await login(req, res)

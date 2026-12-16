@@ -1,6 +1,11 @@
 import mongoose from 'mongoose'
 
 const productSchema = new mongoose.Schema({
+    storeId: {
+        type: mongoose.Types.ObjectId,
+        ref: 'store',
+        index: true
+    },
     title: {
         type: String,
         required: true,
@@ -11,13 +16,17 @@ const productSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    discountPrice: {
+        type: Number,
+        default: 0
+    },
     description: {
         type: String,
         required: true
     },
     content: {
         type: String,
-        required: true
+        default: ''
     },
     images: {
         type: Array,
@@ -38,6 +47,10 @@ const productSchema = new mongoose.Schema({
     sold: {
         type: Number,
         default: 0
+    },
+    available: {
+        type: Boolean,
+        default: true
     }
 }, {
     timestamps: true

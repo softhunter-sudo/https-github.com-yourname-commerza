@@ -30,11 +30,13 @@ const Register = () => {
 
     dispatch({ type: 'NOTIFY', payload: {loading: true} })
 
-    const res = await postData('auth/register', userData)
-    
-    if(res.err) return dispatch({ type: 'NOTIFY', payload: {error: res.err} })
-
-    return dispatch({ type: 'NOTIFY', payload: {success: res.msg} })
+    try {
+      const res = await postData('auth/register', userData)
+      if(res.err) return dispatch({ type: 'NOTIFY', payload: {error: res.err} })
+      return dispatch({ type: 'NOTIFY', payload: {success: res.msg} })
+    } catch (err) {
+      return dispatch({ type: 'NOTIFY', payload: {error: err.message || 'Registration failed.'} })
+    }
   }
 
   useEffect(() => {

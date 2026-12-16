@@ -7,6 +7,7 @@ connectDB()
 
 export default async (req, res) => {
     try{
+        await connectDB()
         const rf_token = req.cookies.refreshtoken;
         if(!rf_token) return res.status(400).json({err: 'Please login now!'})
 

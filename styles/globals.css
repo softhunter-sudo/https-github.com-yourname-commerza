@@ -31,3 +31,6 @@ img{
 
 /* ----------- Products Manager ------------- */
 @import url("./products_manager.css");
+
+/* ----------- Commerza Design System ------------- */
+@import url("./commerza.css");

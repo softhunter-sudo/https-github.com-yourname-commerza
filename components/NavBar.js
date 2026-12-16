@@ -69,8 +69,13 @@ function NavBar() {
 
     return (
         <nav className="navbar navbar-expand-lg navbar-light bg-light">
-            <Link  href="/">
-                <a className="navbar-brand">DEVAT</a>
+            <Link href="/">
+                <a className="navbar-brand font-weight-bold d-flex align-items-center" style={{ color: '#202223' }}>
+                    <span style={{ width: 28, height: 28, borderRadius: 7, background: '#0d9488', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
+                        <i className="fas fa-store text-white" style={{ fontSize: '0.75rem' }} />
+                    </span>
+                    Commerza
+                </a>
             </Link>
             <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span className="navbar-toggler-icon"></span>
